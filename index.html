@@ -3,153 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShipXpert | Premium Logistics Tracking</title>
+    <title>ShipXpert | Courier & Parcel Tracking</title>
     <style>
         :root { --blue: #002e5d; --orange: #ff6600; --light-bg: #f8fafc; }
-        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: var(--light-bg); color: #333; }
-        
-        /* Premium Navbar */
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--light-bg); color: #333; }
         .navbar { background: white; padding: 15px 5%; display: flex; justify-content: center; border-bottom: 4px solid var(--blue); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-        .logo { font-size: 30px; font-weight: 900; color: var(--blue); text-transform: uppercase; letter-spacing: 1px; }
+        .logo { font-size: 30px; font-weight: 900; color: var(--blue); text-transform: uppercase; }
         .logo span { color: var(--orange); }
-
-        /* Hero Section with Map Background */
+        
+        /* Background badal diya - Ab Parcel Delivery wali photo hai */
         .hero { 
-            background: linear-gradient(rgba(0,46,93,0.85), rgba(0,46,93,0.85)), url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&q=80&w=1000'); 
-            background-size: cover; 
-            background-position: center; 
-            padding: 80px 20px; 
-            text-align: center; 
-            color: white; 
+            background: linear-gradient(rgba(0,46,93,0.8), rgba(0,46,93,0.8)), url('https://images.unsplash.com/photo-1566576721346-d4a3b4eaad5b?auto=format&fit=crop&q=80&w=1000'); 
+            background-size: cover; background-position: center; padding: 80px 20px; text-align: center; color: white; 
         }
-        .hero h1 { margin: 0; font-size: 36px; font-weight: 800; }
-        .hero p { opacity: 0.9; font-size: 18px; margin-top: 10px; }
-
-        /* Search Container */
-        .search-container { max-width: 550px; margin: -50px auto 40px; background: white; padding: 35px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); border: 1px solid #eee; position: relative; z-index: 10; }
-        h2 { color: var(--blue); margin-bottom: 25px; font-size: 24px; text-align: center; font-weight: 700; }
         
-        .input-group { position: relative; margin-bottom: 20px; }
-        input { width: 93%; padding: 18px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 16px; outline: none; transition: 0.3s; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); }
-        input:focus { border-color: var(--orange); box-shadow: 0 0 10px rgba(255,102,0,0.1); }
+        .container { max-width: 550px; margin: -50px auto 40px; background: white; padding: 35px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.2); border: 1px solid #eee; position: relative; z-index: 10; }
+        input { width: 93%; padding: 18px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 16px; margin-bottom: 15px; outline: none; }
+        button { width: 100%; padding: 18px; background: var(--orange); color: white; border: none; border-radius: 12px; font-weight: 800; font-size: 18px; cursor: pointer; transition: 0.3s; }
         
-        button { width: 100%; padding: 18px; background: var(--orange); color: white; border: none; border-radius: 12px; font-weight: 800; font-size: 18px; cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; }
-        button:hover { background: #e65c00; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,102,0,0.3); }
-
-        /* Visual Progress Bar */
-        .progress-track { display: none; justify-content: space-between; margin: 30px 0; position: relative; padding: 0 10px; }
-        .progress-line { position: absolute; top: 15px; left: 10%; right: 10%; height: 5px; background: #e2e8f0; z-index: 1; border-radius: 10px; }
-        .dot { width: 35px; height: 35px; background: #cbd5e1; border-radius: 50%; z-index: 2; border: 5px solid white; box-shadow: 0 3px 6px rgba(0,0,0,0.1); transition: 0.5s; }
+        .progress-track { display: none; justify-content: space-between; margin: 30px 0; position: relative; }
+        .progress-line { position: absolute; top: 15px; left: 10%; right: 10%; height: 5px; background: #e2e8f0; z-index: 1; }
+        .dot { width: 35px; height: 35px; background: #cbd5e1; border-radius: 50%; z-index: 2; border: 5px solid white; }
         .dot.active { background: var(--orange); }
 
-        /* Result Cards */
-        #resultBox { margin-top: 35px; display: none; animation: fadeIn 0.5s ease-in; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        
-        .status-badge { display: inline-block; padding: 8px 20px; background: #dcfce7; color: #166534; border-radius: 30px; font-weight: 800; font-size: 14px; margin-bottom: 20px; border: 1px solid #bbf7d0; text-transform: uppercase; }
-        
+        #resultBox { margin-top: 35px; display: none; }
+        .status-badge { display: inline-block; padding: 8px 20px; background: #dcfce7; color: #166534; border-radius: 30px; font-weight: 800; margin-bottom: 20px; border: 1px solid #bbf7d0; }
         .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .data-card { background: #f8fafc; padding: 18px; border-radius: 12px; border: 1px solid #edf2f7; transition: 0.3s; }
-        .data-card:hover { background: #f1f5f9; border-color: #cbd5e1; }
+        .data-card { background: #f8fafc; padding: 18px; border-radius: 12px; border: 1px solid #edf2f7; }
         .full-width { grid-column: span 2; border-left: 6px solid var(--blue); }
-        
-        .label { font-size: 12px; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+        .label { font-size: 12px; color: #64748b; font-weight: 700; text-transform: uppercase; }
         .value { font-size: 16px; color: #1e293b; font-weight: 800; margin-top: 6px; }
-
-        .footer { margin-top: 60px; padding: 30px; font-size: 13px; color: #94a3b8; text-align: center; font-weight: 500; border-top: 1px solid #e2e8f0; }
+        .footer { margin-top: 60px; padding: 30px; font-size: 13px; color: #94a3b8; text-align: center; border-top: 1px solid #e2e8f0; }
     </style>
 </head>
 <body>
-
     <div class="navbar"><div class="logo">Ship<span>X</span>pert</div></div>
-    
     <div class="hero">
-        <h1>Global Freight Tracking</h1>
-        <p>Your cargo's journey, tracked in real-time.</p>
+        <h1>Parcel & Courier Tracking</h1>
+        <p>Door-to-door delivery updates in real-time.</p>
     </div>
-
     <div class="container">
-        <div class="search-container">
-            <h2>Track Your Shipment</h2>
-            <div class="input-group">
-                <input type="text" id="trackingID" placeholder="Enter AWB / Tracking Number (e.g., 1001)">
-            </div>
-            <button onclick="fetchData()">TRACK NOW</button>
-
-            <div id="progress" class="progress-track">
-                <div class="progress-line"></div>
-                <div class="dot active"></div>
-                <div class="dot active"></div>
-                <div class="dot"></div>
-            </div>
-
-            <div id="resultBox">
-                <center><div class="status-badge" id="res-status"></div></center>
-                
-                <div class="data-grid">
-                    <div class="data-card full-width">
-                        <div class="label">Consignee Name</div>
-                        <div class="value" id="res-name"></div>
-                    </div>
-                    <div class="data-card full-width">
-                        <div class="label">Final Destination</div>
-                        <div class="value" id="res-address"></div>
-                    </div>
-                    <div class="data-card">
-                        <div class="label">Current Hub</div>
-                        <div class="value" id="res-loc"></div>
-                    </div>
-                    <div class="data-card">
-                        <div class="label">Est. Delivery</div>
-                        <div class="value" id="res-delivery"></div>
-                    </div>
-                    <div class="data-card">
-                        <div class="label">Booking Date</div>
-                        <div class="value" id="res-booking"></div>
-                    </div>
-                    <div class="data-card">
-                        <div class="label">Service Type</div>
-                        <div class="value">Express Cargo</div>
-                    </div>
-                </div>
+        <h2 style="text-align:center; color:var(--blue);">Track Your Parcel</h2>
+        <input type="text" id="trackingID" placeholder="Enter AWB / Tracking Number">
+        <button onclick="fetchData()">TRACK NOW</button>
+        <div id="progress" class="progress-track"><div class="progress-line"></div><div class="dot active"></div><div class="dot active"></div><div class="dot"></div></div>
+        <div id="resultBox">
+            <center><div class="status-badge" id="res-status"></div></center>
+            <div class="data-grid">
+                <div class="data-card full-width"><div class="label">Consignee Name</div><div class="value" id="res-name"></div></div>
+                <div class="data-card full-width"><div class="label">Delivery Address</div><div class="value" id="res-address"></div></div>
+                <div class="data-card"><div class="label">Current Hub</div><div class="value" id="res-loc"></div></div>
+                <div class="data-card"><div class="label">Est. Delivery</div><div class="value" id="res-delivery"></div></div>
             </div>
         </div>
     </div>
-
-    <div class="footer">
-        © 2026 ShipXpert Logistics India Ltd. | All Rights Reserved.<br>
-        Authorized Network Partner of Global Express Services.
-    </div>
-
+    <div class="footer">© 2026 ShipXpert Logistics India | Domestic & International Parcel Service</div>
     <script>
         function fetchData() {
             const id = document.getElementById('trackingID').value;
-            // Aapka Google Apps Script Web App URL
             const url = "https://script.google.com/macros/s/AKfycbxLOCbYuPFGi9yu4ctO4YrFe4NfGB2yW2vHURTaa4BdGN0PXP9LgsteSOrU3lnpiu23/exec";
-            
-            if(!id) return alert("Please enter a Tracking ID");
-            
-            // UI Reset
-            document.getElementById('resultBox').style.display = 'none';
-            document.getElementById('progress').style.display = 'none';
-
-            fetch(url + "?id=" + id)
-            .then(res => res.json())
-            .then(data => {
-                if(data === "Not Found") {
-                    alert("AWB Number not recognized. Please check and try again.");
-                } else {
+            if(!id) return alert("Please enter Tracking ID");
+            fetch(url + "?id=" + id).then(res => res.json()).then(data => {
+                if(data === "Not Found") { alert("Invalid Tracking ID"); }
+                else {
                     document.getElementById('resultBox').style.display = 'block';
                     document.getElementById('progress').style.display = 'flex';
-                    
                     document.getElementById('res-name').innerText = data.name;
                     document.getElementById('res-address').innerText = data.address;
                     document.getElementById('res-loc').innerText = data.location;
                     document.getElementById('res-status').innerText = "● " + data.status.toUpperCase();
-                    document.getElementById('res-booking').innerText = data.currentDate.split('T')[0];
                     document.getElementById('res-delivery').innerText = data.delivery.split('T')[0];
                 }
-            })
-            .catch(err => alert("System offline. Please check your connection."));
+            });
         }
     </script>
+</body>
+</html>
