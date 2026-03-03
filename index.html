@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShipXpert Logistics | Tracking</title>
+    <style>
+        :root { --primary: #002e5d; --accent: #ff6600; }
+        body { font-family: sans-serif; margin: 0; background: #f0f2f5; }
+        .header { background: #fff; padding: 15px; text-align: center; border-bottom: 3px solid var(--primary); }
+        .logo { font-size: 24px; font-weight: bold; color: var(--primary); }
+        .logo span { color: var(--accent); }
+        .container { max-width: 400px; margin: 20px auto; padding: 10px; }
+        .card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        input { width: 90%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
+        button { width: 97%; padding: 12px; background: var(--accent); color: #fff; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        .result-box { margin-top: 20px; display: none; border-top: 2px solid #eee; padding-top: 15px; }
+        .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f9f9f9; font-size: 14px; }
+        .label { color: #777; font-weight: bold; }
+        .value { color: #333; text-align: right; width: 60%; font-weight: bold; }
+        .status-tag { background: #e6f4ea; color: #1e7e34; padding: 2px 8px; border-radius: 4px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header"><div class="logo">Ship<span>X</span>pert</div></div>
+    <div class="container">
+        <div class="card">
+            <h3 style="text-align:center; color:#002e5d;">Track Shipment</h3>
+            <input type="text" id="trackInput" placeholder="Enter Tracking ID (e.g. 1001)">
+            <button onclick="track()">TRACK NOW</button>
+            <div id="result" class="result-box">
+                <div class="row"><span class="label">Name:</span><span class="value" id="res-name"></span></div>
+                <div class="row"><span class="label">Delivery Address:</span><span class="value" id="res-addr"></span></div>
+                <div class="row"><span class="label">Order Location:</span><span class="value" id="res-loc"></span></div>
+                <div class="row"><span class="label">Status:</span><span class="value"><span class="status-tag" id="res-stat"></span></span></div>
+                <div class="row"><span class="label">Current Date:</span><span class="value" id="res-cdate"></span></div>
+                <div class="row"><span class="label">Delivery Date:</span><span class="value" id="res-ddate"></span></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function track() {
+            const id = document.getElementById('trackInput').value;
+            const url = "https://script.google.com/macros/s/AKfycbxLOCbYuPFGi9yu4ctO4YrFe4NfGB2yW2vHURTaa4BdGN0PXP9LgsteSOrU3lnpiu23/exec";
+            if(!id) return alert("Please enter Tracking ID");
+            
+            const resDiv = document.getElementById('result');
+            resDiv.style.display = 'block';
+            document.getElementById('res-name').innerText = "Searching...";
+
+            fetch(url + "?id=" + id)
+            .then(r => r.json())
+            .then(data => {
+                if(data === "Not Found") { 
+                    alert("Invalid Tracking ID!"); 
+                    resDiv.style.display = 'none'; 
+                } else {
+                    document.getElementById('res-name').innerText = data.name;
+                    document.getElementById('res-addr').innerText = data.address;
+                    document.getElementById('res-loc').innerText = data.location;
+                    document.getElementById('res-stat').innerText = data.status;
+                    document.getElementById('res-cdate').innerText = data.currentDate.split('T')[0];
+                    document.getElementById('res-ddate').innerText = data.delivery.split('T')[0];
+                }
+            }).catch(e => alert("Connection Error!"));
+        }
+    </script>
+</body>
+</html>
